@@ -140,7 +140,7 @@ $("evlist").innerHTML=EVENTS.map(e=>`<li><time>${e.d}</time><span class="tag">${
 $("yr").textContent=new Date().getFullYear();
 // ===== ТАЙМЕР СЕЗОНА =====
 // Дата и время старта сезона 1, формат: "2026-12-20T18:00:00+03:00". Пусто = таймер скрыт.
-const SEASON_START="";
+const SEASON_START="2027-05-12T15:00:00+03:00";
 (function(){const t=$("timer");if(!SEASON_START)return;const s=new Date(SEASON_START).getTime();if(isNaN(s))return;
 const box=(v,l)=>`<div class="tb"><b>${v}</b><span>${l}</span></div>`;
 function tick(){const n=Date.now(),up=s>n,d=Math.abs(up?s-n:n-s),D=Math.floor(d/864e5),H=Math.floor(d/36e5)%24,M=Math.floor(d/6e4)%60,S=Math.floor(d/1e3)%60,p=x=>String(x).padStart(2,"0");
