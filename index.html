@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b1b">
+  <meta name="description" content="Tetropia — Minecraft-сервер. История, игроки, команда и новости проекта.">
+  <title>Tetropia — Minecraft Server</title>
+  <link rel="icon" href="assets/tetropia-logo.webp">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Russo+One&display=swap');
+    :root{--bg:#080a18;--panel:#11162c;--panel2:#171e3b;--cyan:#32d7f4;--blue:#2875e8;--text:#f4f7ff;--muted:#aab5d2;--line:rgba(132,170,255,.17);--purple:#7967ff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#182b62 0,transparent 48%),var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+    .nav{position:sticky;top:0;z-index:10;background:rgba(8,10,24,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .navin{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-family:'Russo One',sans-serif;letter-spacing:1px}.brand img{width:128px;height:auto;object-fit:contain}
+    .links{display:flex;gap:22px;align-items:center;font-size:13px;color:var(--muted)}.links a:hover{color:var(--cyan)}.menu{display:none;background:none;border:1px solid var(--line);color:white;padding:8px 12px;border-radius:10px}
+    .hero{min-height:660px;display:grid;place-items:center;text-align:center;padding:90px 0 100px;position:relative;overflow:hidden}
+    .hero:before,.hero:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(90px);opacity:.2;pointer-events:none}.hero:before{background:#087dff;top:10%;left:-220px}.hero:after{background:#5b45ff;right:-220px;bottom:0}
+    .hero>*{position:relative}.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 14px;border:1px solid rgba(50,215,244,.3);border-radius:99px;background:rgba(50,215,244,.07);color:#9ceeff;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+    .hero-logo{width:min(850px,95%);height:auto;margin:34px auto 16px;filter:drop-shadow(0 16px 35px rgba(0,0,0,.4))}
+    h1{font:clamp(34px,6vw,66px)/1.08 'Russo One',sans-serif;margin:10px 0 18px;letter-spacing:1px}h2{font:clamp(28px,4vw,40px)/1.15 'Russo One',sans-serif;margin:0 0 16px}h3{margin:0 0 8px;font-size:19px}
+    .lead{max-width:680px;margin:0 auto 30px;color:var(--muted);font-size:17px}.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    .btn{display:inline-flex;justify-content:center;align-items:center;gap:9px;padding:13px 20px;border-radius:12px;font-weight:800;font-size:14px;transition:.2s;border:1px solid var(--line);background:var(--panel)}
+    .btn.primary{background:linear-gradient(110deg,#16bddd,#286ce8);border:0;box-shadow:0 10px 30px rgba(23,151,232,.25)}.btn:hover{transform:translateY(-3px);filter:brightness(1.12)}
+    .section{padding:86px 0}.section.alt{background:linear-gradient(180deg,transparent,rgba(24,34,72,.35),transparent)}.section-head{max-width:680px;margin-bottom:32px}.section-head p,.muted{color:var(--muted)}.kicker{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,rgba(25,34,68,.9),rgba(14,18,38,.95));border:1px solid var(--line);border-radius:18px;padding:24px;min-height:160px;box-shadow:0 14px 40px rgba(0,0,0,.12)}
+    .icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:rgba(50,215,244,.1);color:var(--cyan);font-size:21px;margin-bottom:18px}.card p{color:var(--muted);font-size:14px;margin:0}
+    .story{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:stretch}.storybox{padding:32px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(145deg,#172653,#10152b)}.storyart{min-height:300px;border-radius:20px;border:1px solid var(--line);background:radial-gradient(circle at 50% 40%,rgba(50,215,244,.3),transparent 35%),linear-gradient(145deg,#182c61,#101329);display:grid;place-items:center;font-size:100px}
+    .roster{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.person{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}.avatar{width:76px;height:76px;border-radius:22px;margin:0 auto 14px;display:grid;place-items:center;background:linear-gradient(145deg,#2b9ddd,#594de0);font-size:28px;font-weight:800}.role{font-size:11px;color:var(--cyan);font-weight:800;text-transform:uppercase;letter-spacing:1px}.person p{font-size:13px;color:var(--muted);margin:5px 0 0}.players-roster{grid-template-columns:repeat(4,1fr)}.event-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}.event-top time{font-size:11px;color:var(--muted)}.event-tag{font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:800;color:#9ceeff;background:rgba(50,215,244,.1);border:1px solid rgba(50,215,244,.2);padding:5px 9px;border-radius:99px}
+    .notice{border:1px dashed rgba(50,215,244,.35);border-radius:14px;padding:14px 18px;color:var(--muted);font-size:13px;margin-top:18px}
+    .join{padding:42px;border-radius:24px;background:linear-gradient(115deg,#124d83,#263b91 55%,#5139a1);border:1px solid rgba(150,210,255,.25);display:flex;align-items:center;justify-content:space-between;gap:25px}.join p{color:#d7e8ff;margin:8px 0 0}
+    .socials{display:flex;gap:12px;flex-wrap:wrap}.socials .btn{min-width:145px}.footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:12px}.footerin{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    @media(max-width:850px){.links{display:none;position:absolute;top:76px;left:0;right:0;padding:20px;background:#0b1024;flex-direction:column;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu{display:block}.grid{grid-template-columns:repeat(2,1fr)}.roster{grid-template-columns:repeat(2,1fr)}.story{grid-template-columns:1fr}.storyart{min-height:210px}}
+    @media(max-width:560px){.wrap{width:min(100% - 28px,1160px)}.hero{min-height:590px;padding:70px 0}.hero-logo{margin:28px auto}.lead{font-size:15px}.section{padding:64px 0}.grid{grid-template-columns:1fr}.roster,.players-roster{grid-template-columns:repeat(2,1fr);gap:10px}.person{padding:15px 9px}.join{padding:26px;display:block}.join .btn{margin-top:20px;width:100%}.brand img{width:110px}}
+  </style>
+</head>
+<body>
+  <header class="nav"><div class="wrap navin">
+    <a class="brand" href="#home"><img src="assets/tetropia-logo.webp" alt="Tetropia"></a>
+    <nav class="links" id="navlinks"><a href="#about">О сервере</a><a href="#story">Сюжет</a><a href="#events">События</a><a href="#players">Игроки</a><a href="#team">Команда</a><a href="#media">Медиа</a><a href="#social">Соцсети</a></nav>
+    <button class="menu" id="menubtn" aria-label="Открыть меню">☰</button>
+  </div></header>
+  <main>
+    <section class="hero" id="home"><div class="wrap">
+      <span class="eyebrow">✦ Minecraft project</span>
+      <img class="hero-logo" src="assets/tetropia-logo.webp" alt="Tetropia — логотип сервера">
+      <h1>ТВОЯ ИСТОРИЯ НАЧИНАЕТСЯ ЗДЕСЬ</h1>
+      <p class="lead">Первый сезон Tetropia — выживание в мире, почти полностью покрытом водой. Исследуй океан, ищи ресурсы, находи безопасные места и создавай собственную историю.</p>
+      <div class="actions"><a class="btn primary" href="#about">Исследовать сервер ↓</a><a class="btn" href="#social">Наши сообщества ↗</a></div>
+    </div></section>
+
+    <section class="section" id="about"><div class="wrap">
+      <div class="section-head"><div class="kicker">Добро пожаловать</div><h2>Что такое Tetropia?</h2><p>Tetropia — Minecraft-проект, где каждый сезон открывает новую историю. В первом сезоне игроков ждёт необычное испытание: мир, состоящий практически из одной воды. Здесь привычное выживание превращается в борьбу за ресурсы, убежище и возможность исследовать неизвестное.</p></div>
+      <div class="grid">
+        <article class="card"><div class="icon">🌍</div><h3>Океанский мир</h3><p>Вокруг бескрайняя вода, редкие острова и затопленные тайны. Каждый участок суши может стать ценнейшей находкой.</p></article>
+        <article class="card"><div class="icon">🧭</div><h3>Выживание</h3><p>Добывай материалы, обустраивай базу, исследуй глубины и придумывай способы выжить в водном мире.</p></article>
+        <article class="card"><div class="icon">🤝</div><h3>Сообщество</h3><p>Покажите, как участники взаимодействуют, объединяются и создают общие проекты.</p></article>
+      </div>
+    </div></section>
+
+    <section class="section alt" id="story"><div class="wrap story">
+      <div class="storybox"><div class="kicker">Сезон первый · океан</div><h2>Мир, затерянный в воде</h2><p class="muted">Первый сезон Tetropia начинается в мире, где почти всю поверхность занимает бескрайний океан. Суша стала редкостью, а каждый остров, обломок и неизвестная постройка могут оказаться ключом к выживанию.</p><p class="muted">Игрокам предстоит исследовать водные просторы, добывать ограниченные ресурсы, строить убежища и решать, как будет выглядеть новая цивилизация посреди океана.</p><a class="btn" href="#events">Последние события ↗</a></div>
+      <div class="storyart" aria-label="Иллюстрация океанского мира">🌊</div>
+    </div></section>
+
+
+    <section class="section" id="events"><div class="wrap">
+      <div class="section-head"><div class="kicker">Что происходит сейчас</div><h2>Последние события</h2><p>Новости, открытия и важные моменты жизни первого сезона Tetropia.</p></div>
+      <div class="grid events-grid">
+        <article class="card event-card"><div class="event-top"><span class="event-tag">Обновление</span><time>06.12.2026</time></div><h3>Начало первого сезона</h3><p>Мир океана открыт для исследования. Добавьте сюда подробности старта сезона и важные ссылки.</p></article>
+        <article class="card event-card"><div class="event-top"><span class="event-tag">Сообщество</span><time>Дата</time></div><h3>Первое поселение</h3><p>Здесь можно рассказать о базе, городе или общем проекте, который построили участники.</p></article>
+        <article class="card event-card"><div class="event-top"><span class="event-tag">Событие</span><time>Дата</time></div><h3>Название мероприятия</h3><p>Краткий анонс или итоги ивента, соревнования либо сюжетного события.</p></article>
+      </div>
+      <div class="notice">Это примеры записей для оформления. Обновляй даты и тексты вручную после реальных событий сервера.</div>
+    </div></section>
+
+    <section class="section" id="players"><div class="wrap">
+      <div class="section-head"><div class="kicker">Лица проекта</div><h2>Игроки сервера</h2><p>Участники, благодаря которым мир Tetropia постоянно меняется.</p></div>
+      <div class="roster players-roster">
+        <article class="person"><div class="avatar">?</div><div class="role">Игрок</div><h3>Имя игрока 01</h3><p>Описание / занятие на сервере</p></article>
+        <article class="person"><div class="avatar">?</div><div class="role">Игрок</div><h3>Имя игрока 02</h3><p>Описание / занятие на сервере</p></article>
+        <article class="person"><div class="avatar">?</div><div class="role">Игрок</div><h3>Имя игрока 03</h3><p>Описание / занятие на сервере</p></article>
+        <article class="person"><div class="avatar">?</div><div class="role">Игрок</div><h3>Имя игрока 04</h3><p>Описание / занятие на сервере</p></article>
+        <article class="person"><div class="avatar">?</div><div class="role">Игрок</div><h3>Имя игрока 05</h3><p>Описание / занятие на сервере</p></article>
+        <article class="person"><div class="avatar">?</div><div class="role">Игрок</div><h3>Имя игрока 06</h3><p>Описание / занятие на сервере</p></article>
+        <article class="person"><div class="avatar">?</div><div class="role">Игрок</div><h3>Имя игрока 07</h3><p>Описание / занятие на сервере</p></article>
+        <article class="person"><div class="avatar">?</div><div class="role">Игрок</div><h3>Имя игрока 08</h3><p>Описание / занятие на сервере</p></article>
+        <article class="person"><div class="avatar">?</div><div class="role">Игрок</div><h3>Имя игрока 09</h3><p>Описание / занятие на сервере</p></article>
+        <article class="person"><div class="avatar">?</div><div class="role">Игрок</div><h3>Имя игрока 10</h3><p>Описание / занятие на сервере</p></article>
+        <article class="person"><div class="avatar">?</div><div class="role">Игрок</div><h3>Имя игрока 11</h3><p>Описание / занятие на сервере</p></article>
+        <article class="person"><div class="avatar">?</div><div class="role">Игрок</div><h3>Имя игрока 12</h3><p>Описание / занятие на сервере</p></article>
+      </div><div class="notice">Карточки демонстрационные: замени имена, описания и аватары на настоящих участников. Чтобы добавить ещё игрока, скопируй один блок <code>article class="person"</code>.</div>
+    </div></section>
+
+    <section class="section alt" id="team"><div class="wrap">
+      <div class="section-head"><div class="kicker">За кулисами</div><h2>Администрация</h2><p>Люди, которые следят за работой сервера и помогают проекту развиваться.</p></div>
+      <div class="roster">
+        <article class="person"><div class="avatar">★</div><div class="role">Владелец</div><h3>Имя владельца</h3><p>Управление проектом</p></article>
+        <article class="person"><div class="avatar">⚙</div><div class="role">Администратор</div><h3>Имя администратора</h3><p>Организация работы сервера</p></article>
+        <article class="person"><div class="avatar">⌘</div><div class="role">Модератор</div><h3>Имя модератора</h3><p>Порядок и помощь игрокам</p></article>
+        <article class="person"><div class="avatar">✚</div><div class="role">Тех. специалист</div><h3>Имя специалиста</h3><p>Техническая поддержка</p></article>
+      </div>
+    </div></section>
+
+    <section class="section" id="media"><div class="wrap">
+      <div class="section-head"><div class="kicker">На экранах</div><h2>Медийная команда</h2><p>Авторы, стримеры и люди, которые рассказывают о жизни Tetropia за пределами игры.</p></div>
+      <div class="roster">
+        <article class="person"><div class="avatar">▶</div><div class="role">YouTube</div><h3>Имя автора</h3><p>Видео и ролики о сервере</p></article>
+        <article class="person"><div class="avatar">◉</div><div class="role">Стример</div><h3>Имя стримера</h3><p>Прямые эфиры</p></article>
+        <article class="person"><div class="avatar">✎</div><div class="role">Монтажёр</div><h3>Имя участника</h3><p>Монтаж и оформление</p></article>
+        <article class="person"><div class="avatar">✦</div><div class="role">Медиа</div><h3>Имя участника</h3><p>Публикации и новости</p></article>
+      </div>
+    </div></section>
+
+    <section class="section alt" id="extras"><div class="wrap">
+      <div class="section-head"><div class="kicker">Жизнь проекта</div><h2>Ещё больше Tetropia</h2></div>
+      <div class="grid">
+        <article class="card"><div class="icon">📅</div><h3>События</h3><p>Анонсы мероприятий, турниров, конкурсов и внутриигровых праздников.</p></article>
+        <article class="card"><div class="icon">📰</div><h3>Новости</h3><p>Обновления, важные объявления и дневник разработки проекта.</p></article>
+        <article class="card"><div class="icon">📜</div><h3>Правила и FAQ</h3><p>Ответы на частые вопросы, правила участия и инструкция для новичков.</p></article>
+      </div>
+    </div></section>
+
+    <section class="section" id="social"><div class="wrap">
+      <div class="join"><div><div class="kicker" style="color:#a7f2ff">Стань частью мира</div><h2>Увидимся в Tetropia?</h2><p>Присоединяйся к сообществу, следи за новостями и не пропускай события сервера.</p></div><a class="btn" href="https://discord.com/" target="_blank" rel="noopener">Присоединиться ↗</a></div>
+      <div style="margin-top:42px"><div class="section-head"><div class="kicker">Мы на связи</div><h2>Социальные сети</h2><p>Добавь сюда официальные площадки проекта.</p></div>
+        <div class="socials"><a class="btn" href="https://discord.com/" target="_blank" rel="noopener">Discord ↗</a><a class="btn" href="https://t.me/" target="_blank" rel="noopener">Telegram ↗</a><a class="btn" href="https://youtube.com/" target="_blank" rel="noopener">YouTube ↗</a><a class="btn" href="https://tiktok.com/" target="_blank" rel="noopener">TikTok ↗</a></div>
+      </div>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="wrap footerin"><span>© <span id="year"></span> Tetropia. Все права защищены.</span><span>Неофициальный сайт сообщества Minecraft-проекта.</span></div></footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const menuButton=document.getElementById('menubtn'), links=document.getElementById('navlinks');
+    menuButton.addEventListener('click',()=>links.classList.toggle('open'));
+    links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+  </script>
+</body>
+</html>
