@@ -50,6 +50,12 @@ h2{font-size:30px;margin:0 0 6px}
 .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--bd);margin-left:6px}
 .stat{text-align:center}.stat b{display:block;font-size:30px;color:var(--ac)}
 footer{padding:36px 0;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--bd)}
+.timer{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.timer[hidden]{display:none}
+.timer .tl{width:100%;color:var(--mut);font-size:15px;margin-bottom:-2px}
+.timer .tb{min-width:76px;padding:10px 8px;border-radius:14px;background:var(--card);border:1px solid var(--bd);backdrop-filter:blur(6px)}
+.timer .tb b{display:block;font-size:30px;line-height:1.1;color:var(--ac);font-variant-numeric:tabular-nums}
+.timer .tb span{font-size:12px;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -64,6 +70,7 @@ footer{padding:36px 0;text-align:center;color:var(--mut);font-size:14px;border-t
 <p>Сезон 1: выживание в мире, где вся суша - под водой. Кастомные моды, живой сюжет и твои идеи в игре.</p>
 <a class="btn" href="https://discord.gg/gGHBkC5pqN" target="_blank" rel="noopener">Подать заявку в Discord</a>
 <a class="btn o" href="#story">Узнать сюжет</a>
+<div id="timer" class="timer" hidden></div>
 </div><div class="wave"></div></header>
 
 <main class="wrap">
@@ -122,7 +129,8 @@ const EVENTS=[
  {d:"В разработке",t:"Новые кастомные моды",x:"Идёт работа над механиками для сезона.",g:"Моды"}];
 // ==============================
 const $=id=>document.getElementById(id);
-const card=(p,e)=>`<div class="card person ${e?'empty':''}"><div class="ava">${e?'+':p.n[0].toUpperCase()}</div><div><b>${e?'Свободное место':p.n}</b><small>${e?'Подай заявку в Discord':p.r}</small></div></div>`;
+const L=s=>s.replace(/\[([^\]]+)\]\{([^}]+)\}/g,(m,t,u)=>`<a href="${encodeURI(u.trim())}" target="_blank" rel="noopener">${t}</a>`);
+const card=(p,e)=>`<div class="card person ${e?'empty':''}"><div class="ava">${e?'+':p.n[0].toUpperCase()}</div><div><b>${e?'Свободное место':p.n}</b><small>${e?'Подай заявку в Discord':L(p.r)}</small></div></div>`;
 $("pl").innerHTML=Array.from({length:Math.max(TOTAL_SLOTS,PLAYERS.length)},(_,i)=>card(PLAYERS[i],!PLAYERS[i])).join("");
 $("pc").textContent=PLAYERS.length;
 $("ad").innerHTML=ADMINS.map(p=>card(p)).join("");
@@ -130,6 +138,14 @@ $("md").innerHTML=MEDIA.map(p=>card(p)).join("");
 $("chapters").innerHTML=CHAPTERS.map(c=>`<div class="card"><h3>${c.t}</h3><p>${c.d}</p></div>`).join("");
 $("evlist").innerHTML=EVENTS.map(e=>`<li><time>${e.d}</time><span class="tag">${e.g}</span><br><b>${e.t}</b><br><span style="color:var(--mut)">${e.x}</span></li>`).join("");
 $("yr").textContent=new Date().getFullYear();
+// ===== ТАЙМЕР СЕЗОНА =====
+// Дата и время старта сезона 1, формат: "2026-12-20T18:00:00+03:00". Пусто = таймер скрыт.
+const SEASON_START="";
+(function(){const t=$("timer");if(!SEASON_START)return;const s=new Date(SEASON_START).getTime();if(isNaN(s))return;
+const box=(v,l)=>`<div class="tb"><b>${v}</b><span>${l}</span></div>`;
+function tick(){const n=Date.now(),up=s>n,d=Math.abs(up?s-n:n-s),D=Math.floor(d/864e5),H=Math.floor(d/36e5)%24,M=Math.floor(d/6e4)%60,S=Math.floor(d/1e3)%60,p=x=>String(x).padStart(2,"0");
+t.innerHTML=`<div class="tl">${up?"До старта сезона 1":"Сезон 1 идёт уже"}</div>`+box(D,"дн.")+box(p(H),"час.")+box(p(M),"мин.")+box(p(S),"сек.");t.hidden=false}
+tick();setInterval(tick,1000)})();
 $("th").onclick=()=>{const r=document.documentElement,d=matchMedia("(prefers-color-scheme:dark)").matches;const cur=r.dataset.theme||(d?"dark":"light");r.dataset.theme=cur==="dark"?"light":"dark"};
 </script>
 </body>
