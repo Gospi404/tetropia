@@ -154,5 +154,195 @@ t.innerHTML=`<div class="tl">${up?"До старта сезона 1":"Сезон
 tick();setInterval(tick,1000)})();
 $("th").onclick=()=>{const r=document.documentElement,d=matchMedia("(prefers-color-scheme:dark)").matches;const cur=r.dataset.theme||(d?"dark":"light");r.dataset.theme=cur==="dark"?"light":"dark"};
 </script>
+<script>
+/* ===== ПОДВОДНЫЙ МИР Tetropia: от узоров волн до самого дна ===== */
+(function () {
+  var IMG = {"kelp": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAFACAYAAAC1CvwiAAAFjUlEQVR4nO2cv2sbSRTHv7tr3WGQFZA5XBxcJ1BpVPp/SKnCINxe63/Alf6A/A9BIA43gVT3B5xLIzgXgtSJMIkUgpRIYHb3CuXJs7Pz481IPkvyfJvEWs2bN6udz7yZebNA0EvS+fVpfn59msufH3AKmq7HnMLzmxQA0G8PIicDVLharygLWw1U/vmO+acvxgpWVuW2JsMY8XiK+9EMf/81UtYO/LyJYuFkGGM2eQCQogbgl18fnRS/R02K6AJ90Om2Vl+Kx1Nkx0dImxmS4dJQ2swK90PrWvvPP/LFPEVyXAcAVOsVAEDv6lZbJmhnxfpNVU8gy4DcP5y6s8wCepRlGYk0v0lxeJZoWWD0gFigq5m06o3ih1wWAMABlwUk+j4160D8AxB4MF6s/k6bmbkJKul4IAMlaC9k/T1NLACYw7uusNHA+fVpbooLrAZs3dhqIB5PeTxQxUAuPIiBxzYmwxjzm/QnE9Q8AIo3t2SdeBCPp/g6+YFXjROoeFAIMFRS8YAMBR7snZ5+eDcVNhoAzPMEqwHqxrbuXIrWqbZ4PMV8NMO7Nw7DOxlLhjEwnhprJnnxQJQzD/rtQSTOL7x4IHodtBdi88BreLcVNhoAHnlg0uZ5ACxd9uIBhfudbit35gHdqGq9sh4PgCUTVDygSgIPXp42sprnZYBTGGBM/2nG6uSBuJ5mW/paeSC63GvfRheXjXwymhlrBzbAg4J75Pps8oBavsDXyQ+8f/vR2AQWDwD9vfDmARCYsCP6X7qzdezyIhL1iY3EB7bH1TpfsOmg023lKbIiCxxU4gHFBhvjQfX1bwD098JoPcQIe6Hn44FYeK0IhXhgMqI00G8PInG+YHpkS9P/ZBivBtJavsD9HWO/kdYMqCtX6xX+/gK5DEjxAXjzBaXI0MVlI3998btyu7jQBJ1UPKD7I046grZWGxnevYHCrd3oAYcFgGHCcXiWsCYc2vWDTreV1/LvPB6QaHg/PEvYewyFe9C7uo2q9YrTmmLpKhkR226KWrx5ELQT2h4ebCQ+cDYgDlne+wvJMIYTD8QYwYsH4nqiCw+08wWgvMegGs6deAAsYSt6HLS12sjorMtHZBtY2wNufKDlAcUHNh7EVItq3lDLF/h8NzIaKEQoBSNDY7miB/J+41o8kPMTdXuOWgOiQg7Ci5Hyt+RuFQKM0fl54gMSMcEUK68MqOYMHCaUeCDGCBwmlOKDtJk5xQjan4ibl2Tt05x9hqCd147wwHk9kbzgxAhGDzg8KBggVyngSJsZsuMjUx3lJRAyIuYur8UDAPj24R7v334sZVP224Mo8CAIMDxIG0knUhljG6BabUywdmf6V9cM65Es2x6Dkgf0/+fhgZwRATzyQHWWgc2DV40TzCYPKx5QoqOtfNBO6Ol4wI0RWMcTTUas3blar2B286DdZzAaoCVBU56itQlsHqhWMFTzBbFLl4Z3GSa08ynmJYldGvCcLwDLjYzAg70RK19Z3I+XxUpg8DpZpzLkdd6ZFuh0shqwnWsyGuBkSip5QN1ZzkOQh3clD0QWUBOIB2KGhJYH5Da5LPJAPvMceLA32vL4QJwzeM0XAPt+45bxQDxeQOuJIg+07z8QL9p4IE//tQFG7+o20q0dhL2FvROLB4DHeSa5gFd3ltcQnA0Aa/Lg4rKRf74boVqv+L2BITs+wgmA+7uRNgdBuX6giw+ceWCLDfrtQaTMyXr35t9VbACgAJiQj7SXerrzjXIh7+EdWIMHnW4rt+UoGg1QbAA4Jv+LO32s9yMBqnVEGOcK5FWkKsyZKxReqKJrY+DBi5H1N5VXruTr1u5s25RiZUiaeGBdDqTHuNd2XAIBijzQSRsHOb0vTSzMfV8aoOCBfBBCzj0gPopdeu185f8AkmYGdLQcIxsAAAAASUVORK5CYII=", "kelp_plant": "data:image/png;base64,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", "cod": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAHCAYAAAABIM1CAAABeklEQVR4nAXBT28SQRjA4d/A7LKA0IJKqlKqNGqaaqKJN02/op78Gl68eMKDBzUkNhol/WeiKYUVUkpZWGZnZ16fR719/YYwKpNYSyApe+2aOJdx9G+pwjBgewOZTS5V5hoYf4NCVCMvQKoSlBa0xuKt52a1gkkyyNdcXU5USAnynMwU0EWFeAcqx7sliKekVkhu0fGfI0mXCY3NMpH29E9nvDo4EBtPGQyOmWjBpJnUq3e5mq3Ye7KvRCwPOw0RoPCou0Pvw3tePt9H0jn1SsjnTx85G3ynXglYJHNarVssrmPqVc/w7FC6d6oS2hnXFydK/ey9k+loyHx6jncppVKAsRm373U4j2OiagljDM1ak29fv/Di2VPGo780G2Uys1R6OJ6ytdVme/cBbr0gHv0mnUxote9Tb3fJrUUXikRhQGdnlx+HfeWKZbyuSZFI9CxFjU8vyHJLIGsetzeFcKV6/V8ElQZiBZzDmJRQFxG/QVBukkiknDj+A8SNw3EkmMIvAAAAAElFTkSuQmCC", "salmon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAJCAYAAADHP4f4AAACvUlEQVR4nC3Lv28bZRyA8ef73m/7bOzYTtrgJiWN0sZFQaCCEAiJgY2FBSEmphQJVYih8E8wMLEwgtgQYmCoVCGxIcRQRKMipEaKHOKkSe04vrN9vvfufRnK+HykR+7sfo4xBUo09TjiYjThuRiCypAoyK1vrbg6R7IUWwhGYpu7DUmlSeHVSbUmjEKcPMNBkeNiXQflFOQ64/rWNq5XKXGVJZuOsNqjFTiExhBpy1uvvMrZv8f28PFj6W327MH+gey8/BrDDPuoP5TxLCHA4psCxxqMQO5AYSyKEmUXhHaCfPzp+7YVh+jJEcteyOCvPpcrTaKiIDSWPNVUo4inJ0dUKhVqrTYX2QLtx6SzOY04Ij0/J4qqLHVXZBYtyNwCPMPW9g1bliXKZ85XX37HfNzHsxfE3oJyfMZqtc5sMGZ96QqSCNvrO4RS4+lgRHdljXw0prfWZXp6zM61DYrxOcngwN5ca9tet27X2xX7z4PfUBTivn79RQZvPqDm+EzGFxTGUGm1+OPvh3Tbz7PX36feaHN4fMRW7ybnJwPSMGTqKU5Lje6scqQ88rjGOBmy9GTAWfoEcRzC5iWZqjZy/4dv7HK7zs8/fcv+wz2udjbIkzmrzQbkC9AukzQnbCzz3gcfMskWeJ5HkU0R3yVqr6C1JiwL7t/7kdG0j6iUTjNm+comSXBZ5O7dL9CLKRVX88atW3bj0lVqgWLvz1843H9E1fF5+513GWqfe7/+LkYiytxQ9SyLomAmAp5LmZcoyfHcHL8cUi9PCF2xnc0d5KPdO1SjkMgTimyOaIh9C/aUG9c6Njk5IpmXkrotcqkjqkrgBpSzGW7gkhQaFfjkRYmrHLAZMQn1coDoKS/0XkIQBRgAsKAAeVYEwPdff2ZLK5K4K2hVxzEKjAAKi+L2J7sYDM9OAIMDeP+LAf4DitlAJzURhUwAAAAASUVORK5CYII=", "pufferfish": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAKCAYAAACALL/6AAABrUlEQVR4nAXByW5SUQCA4f+cOwFSCl4LLR2gpVxjWzUmxkRNQ3RhNNFNEx/DJ/EN3OorGHeuDUZc1C4MURkFW6ZSLrR3On6faLw7wloy+fT5o7K3suSdoqh+/aIe3T0QZ62W2s1vi+Eizan5gLmxjvTDiOq3Y5Ut3iazWuasO1SltQ3cqauSqTS/mk2FZuBHIUEUof/udpWK20j7DieNOrnIR/oTRCaJF/hILU57OFIybwmEQO7u7YvCzVvUO//QjOukklkMaXE+mYHUCKKIXG5FmJpHeDVG1uo/lL1m8/roGY6Tx94qsNASxBJJkokYpgw47dbVi6f31b1SRun93oBNx8HzDSqVx0x6f1hZvcHwtEXoTZnNfzIc9pkPurTqJ0Ivbzpc9cdYuQ0ajTbFwjZSLrG+/wSiCxof3pIt5Gj97fH81Usljt+/4eDwUBGLQwRhEKKZ1yAQTAdNTNmhWvsuAmOHUKXR9x5W1OVlQCxuEkYeUjeYTca0mh0SpseoXcOduGpq6WKhLKQbIazUMvMLV2i6xXh0TnI5RbFUFMXyDt5iIQxpikjE8WWK/9UyuihQbpDHAAAAAElFTkSuQmCC", "turtle": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAANCAYAAAC6hw6qAAADy0lEQVR4nFXUOW8dVQCG4ffsc+/47o4Xgu2IXUREKE2EUGhB9NQU0CMkekr+BRWi4T+Qhj0SSioUKQGJxJEdL9e+y8yZOXPOoQgFfH/gaT694uNPPkVZjSkMVits27HIFXefPcrPRE0xLhFGYrXEKE29XtPWnkG5QVNXzIYlTVuzamp82zDbuoLMYLVhVXlOFpe8Or3GjeKa6FUCHXbWBCkIyhKyosoB3yWiURhhyF0ABKAgJfxyCSlhR0Nc2SOSUMaiQkdsa1LIxJwJoaHyDVY55mdz8s4+OUn04/0HpCgQwaJ9geks0vQJDqxwtO0lJmVEMqAUJgVIGZM6IpkmCeqqpmsDg3KAX1YkKQgiY2wfEwRhlRBCIYRED1+bZFpBWgvU2nGyuqAQCk2kj6SqPVaD1hGpNdNeQdV4YuepfEPIoJSl0A5ShpRIMZPahn7PIqPCFZaul1ipFm39NidPj3GdQtSRYTGgPlrw/ts30U3H0N1gsTznh7u/gpOIYR9ZagKeoqdxNeADOWecsXTrBprAh+++x6gsmQ0GrFTi58MHrDci2h9W3L/zO7998wuff/UZZ6cXKN/w0myCbRNSws50wNb2jNPLU2qRaIi0OWGlxUWDkwbtLKSMRbI93cRGUCGhuo5OeJ5cPMyjN/fR4fExt994iy++/JTpaMZaCU7Oz8hNBUjOU4tQggYPOXAw2aKwjhgC5yen7G5dIcfnRzk6OmJn70VInmXX0leGMguclZQDxWhi0Lf2brJaLenayJ+P/kZExaic0Pbgzo/fcxYaNiYjmuUF1w9exgF7GxOMTPw1X/D6zhW6BCmCX52zdXXM1999i+8SpTZ8dPsDSJltNxPzh+dodzYUjiFkzezgFbLWrM2Cp/0mn+8bmsrh25bh9oBia8x0vM3mxoTV5THd+gIjAzFEpHC0dCwGnrRXsLxYMx5OmeNx0fHO7i06qdG27QOSJCQKTWwFlA1zliJs6txPA+aHz1DjkifzY+GO4ai1yFgRguDe/QfUISHlBqF0/PTHPTav72Y59ywOKzpphEsF/a4P2SL5z3LKpBjJOeG9pxyWJFWxezBlHRZECT5IlpWiaYYou8cibJLcPl5ssk4ltZHUNtKaQH86IOUC0nOMrNH/BVNO/1YFuhjpD3usl5esYsN4ZwIXhiR7aDcitzC/rBnsblLHDqUMOXbYZozxibInqE/XyLjxHEQC8v+gFJIsQEqFEIIsIKnM1asvcHZ4RummROkIsSAjcUWf3AmUEuTc0cslu/MD4iKJBKisMc2InCSQAPgH4Hf6MdSBNSIAAAAASUVORK5CYII=", "shark": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAOCAYAAAA45qw5AAAB7UlEQVR4AaSUMUtCURTHz3tDSZpLYCEUVEtigblolA2VZFMOTRVBfYJAF0cnF4cm2xqiqU/QEq19gagppEBKcDENa7H7u3gfIth7oPh/57xz/uf877nXqy0un9vKZfeqXO5i765vui50z2lX4dZ3W8KhGQkGJj03HUa8KBScAVyFO+221OofDoY19RIPz845A7gK/3Y6Xnq6cirFYpdda7a+NNdmfIKAswT4gBwspjaW/DDApw4McswAHB07aI/5fOLz+zVoXq2+CiRi5IJTU06OOJz+hfAOiMGnDhDrBzkz7Vk+b9mGpF7kNJdzuCzA5JqNho5TrJ3egzyC5FnU6npK8AHxHk0buDhKx8LahqS2Rh7vH4hJ+vBI28GHKcbSmFrENvezkthOS3A6JPiAOHl4gF5ss9LRV9KmAFJiN6ML97IHcMRYXsykNKAZoAaB8YBfxtVRBZUoXHzAO/mk6gs3MOEXAIf/A3ttZ8ui+Eddm+Znnbjg40RicYwGYmwnC6UhNQgATVCP6Mqy1Y94MmEBNGrvb/oq8Z/AWevrRBJAAManeWwjJQvzi7IUiWowCWJAaXn+npdKVubk2Hp5fhK2XAsPq2YBgBXCwfZPNOjDcQML4Af2r7BpwgoRxZrYqNaTMOfLGWFHFTT1fwAAAP//3tdzuQAAAAZJREFUAwAw8iavdb4JLAAAAABJRU5ErkJggg==", "sculk_angler": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACsAAAAcCAYAAAD4IkbVAAAD3klEQVR4AcTXTWtdVRTG8X0vHVmblBg7sMSBSIkW8WViQdGK1IEgVQsdCg7EUXGgk+JY/AB+AScFEeorOCkKihRnKqLNwIEQdFCTYForDkqv+e30STfnnpvYGJvA/66191r7nGevvc65N8PS/E2fenOEcua9UTBGk7ZrbhVbxawJXD3yQEGrxhg1pw3sgl/FEuPe09/8ULDv3fdLMI/k8HeLYSpG5LWFC2X1nbcGl899UPnz4nIVT5x4bQ2DXWKoYoREZKtj9P2XAxtQ5eS18Vvtr7fBWjUn3ViVEyM8/q2we+fuH7UMVXWr49UOqruZwH3HXhyFwYNPjpDxJDvpehH418ydJVxZ/GkwXH3msVKmpkr59LNRd3EW3bbye7m2sFCIJqKbZywGfsg41jw/GE+CyKknHi+3H7ijYsO1DeqC2dlqfHjosOf5FwqG8/PVWgyxLi6aTd391LTLFOOZw1ertdnLB+fqvA/57GZc+urrWiCb0443xC4tja3To0iA35L5rl35cU85/fI99QiXzv5cXnv90erv/fxcFd7Nb8dOs62qDXvQ5QzLc88ONjBzHaKuuxNNN8dNoIozM+vHZ/GZX5areL44uxWpqlPVAvJvVNZoE1YP7t8kuh5qj/auuT+KFog44t1YZptn3Icc2LgWkDNRrD6RcP6TswXHT76x0T/m+9CTjn/2xL3llZfOl7ePHyj6VytEvGPtW2suLcB3f3gLGGOiWEHJ7MLfPkt9KnnmwdcK4O/7dZHp5fTHF8upRw7VWNZ6sxCIHLUEDzFUtp3vFevmKoAjhw6Xk0ePli9ePVH8mXMRGA/n72MqjozjAWPR+sZpC35LNmDu0tpbAI4f5jAmtt2JBBBICIxZrPsXmA08TIn9tri/to4g0Ssry/V0slHXFesi3hcbE5uFKoCMu7YvZo6o5BKXm9qAjSS2mVVl19IebV6vWMlt0lZ+m9/6XXE2Ig7XHK592QQ9ag58iDlpmO8VqxpBUsuVp48VmHNT8Psgrp3v5urH4FdfcvUr5EOOWK9YR9AiEeYG335XYNyHTWbe0ceP9SrTkxm31msq61UWclUWY2LtxAUkgR+Mg7n4bNaZh435XQFjyEu1u/nigWCVRfJUd0ysCyILWb0DfujmGI8efqiGCVUVA69Ba2Ec5MdvreqC4ECwd/KYWDto8SOiHU/y3bD9UiAS5t2MvRkIDhE9JvZmLtjmZhOZG659WcBYFRNng9i/IaJ3TGx7U5XQb6kscW18u/6Oi1WFiEllPcnI/HbtjoslhOBUN4LN/1fB/4tYwiL46kcf1v/fvHMhtl3+AQAA//9T6FAnAAAABklEQVQDADw1suxRcGllAAAAAElFTkSuQmCC", "creeper_squid": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAATCAYAAACk9eypAAABg0lEQVR4AYySMUhCURSGz7uLCIZGD6XMqCFyaBAEp6CCWqKghiAiGmvNoZbGoLHaorWhgoiGoKWGRikCoaUIDIIKJcEykJZefjfu02cIPvjf+f//nHvOve8+lS3knVZxlH1wlFSfRDhitYJqqegFEMAkYjPc5XK1BYzb2hyS2eUepxGj0+2OaeJOONkdl0rl2/jyni+73I60aR7qCNcmUHB19iaALEVwgAalYqG2gALMr48f3Z0GcDwDzwTMkalOmVyISubiUwM+mAqQcqHuX0uu8Pt97pYw2Q6T1zdukBoq3hXShJc5dCCoBOBRzNeDA88EDMA2ADy9FHe/XiwY+Ds0d5CaPxWwdpiRifSlhuH41NBAzSUGLHC+PSbXBzOyOpy0DND4aGqAvrj6m+SW6WQivD6vFlf6nWiyD1/jeO/ZgpgIJ08dXO3vPFovt09w8XXb+l9CMAENJ08d3DOBBHdBgoiG/5ugimWxqz9YrNcW04mIxiePZrE+NIKOREwDdKP/CwAA//9T9RTJAAAABklEQVQDAC+L4wtB0lnAAAAAAElFTkSuQmCC"};
+
+  var S = 3;           // увеличение пикселей текстур
+  var B = 16 * S;      // размер блока ламинарии
+  var FLOOR = 220;     // свободное дно под подвалом, px
+
+  var spacer = document.createElement('div');
+  spacer.style.cssText = 'height:' + FLOOR + 'px;width:100%;flex:none;pointer-events:none';
+  var cv = document.createElement('canvas');
+  cv.setAttribute('aria-hidden', 'true');
+  // холст на весь экран ПОЗАДИ текста и карточек
+  cv.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:-1;pointer-events:none';
+  var ctx = cv.getContext('2d');
+
+  var W = 0, H = 0, DPR = 1, top = 0, bottom = 0, built = 0, kelps = [], fish = [];
+  var mouse = { x: -999, y: -999 };   // в координатах окна
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+
+  function makeKelp() {
+    kelps = [];
+    var n = Math.max(8, Math.round(W / 70));
+    var max = Math.floor((bottom - top) / B);
+    for (var i = 0; i < n; i++) {
+      var back = i % 2 === 0, r = Math.random(), len;
+      // каждая пятая дотягивается до волн, часть средних, остальные у дна
+      if (i % 5 === 2) len = max - Math.floor(rnd(0, 4));
+      else if (r < 0.35) len = Math.floor(rnd(max * 0.25, max * 0.6));
+      else len = Math.floor(rnd(5, 14));
+      len = Math.max(3, Math.min(max, len));
+      var k = { x: (i + rnd(0.15, 0.85)) * W / n, back: back, off: [], v: [], phase: rnd(0, 6.28), frame: rnd(0, 20) };
+      for (var j = 0; j <= len; j++) { k.off.push(0); k.v.push(0); }
+      kelps.push(k);
+    }
+  }
+
+  function addFish(kind, count, min, max, from, to) {
+    for (var i = 0; i < count; i++) {
+      // равномерно по высоте; from/to — доля глубины (0 у волн, 1 у дна)
+      var d = from + (to - from) * (i + Math.random()) / count;
+      fish.push({ kind: kind, x: rnd(0, W), y: top + 30 + d * (bottom - top - 90), speed: rnd(min, max),
+        dir: Math.random() < 0.5 ? -1 : 1, phase: rnd(0, 6.28), front: Math.random() < 0.5, boost: 0 });
+    }
+  }
+
+  function makeFish() {
+    fish = [];
+    var m = W < 600 ? 0.5 : 1;
+    var h = Math.max(1, (bottom - top) / 900);   // чем длиннее страница, тем больше рыб
+    function n(base) { return Math.max(1, Math.round(base * h * m)); }
+    addFish('cod', n(4), 25, 55, 0, 1);
+    addFish('salmon', n(3), 35, 70, 0, 1);
+    addFish('pufferfish', n(1), 12, 24, 0.05, 1);
+    addFish('turtle', n(0.6), 18, 22, 0, 0.9);
+    addFish('creeper_squid', n(0.9), 8, 16, 0.15, 0.95);
+    addFish('shark', n(0.5), 45, 65, 0.05, 0.9);
+    addFish('sculk_angler', n(0.5), 14, 24, 0.5, 1);   // живёт на глубине
+  }
+
+  function measure() {
+    var wave = document.querySelector('.wave'), sy = window.scrollY;
+    top = wave ? wave.getBoundingClientRect().top + sy : 0;
+    bottom = spacer.getBoundingClientRect().bottom + sy;
+    var w = document.documentElement.clientWidth, h = cv.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (w !== W || h !== H || dpr !== DPR) {
+      cv.width = w * dpr; cv.height = h * dpr;
+    }
+    var rebuild = w !== W || Math.abs(bottom - top - built) > 150;
+    W = w; H = h; DPR = dpr;
+    if (rebuild) { built = bottom - top; makeKelp(); makeFish(); }
+  }
+
+  function updateKelp(k, t, dt, my) {
+    for (var j = 1; j < k.off.length; j++) {
+      var y = bottom - j * B;
+      var target = still ? 0 : Math.sin(t * 1.1 + k.phase - j * 0.45) * Math.min(j * 4, 18);
+      var dx = k.x + k.off[j] - mouse.x, dy = y - my, d = Math.sqrt(dx * dx + dy * dy);
+      if (d < 70) k.v[j] += (dx >= 0 ? 1 : -1) * (1 - d / 70) * 900 * dt;   // толчок курсором
+      // пружина к течению и связь с соседними блоками
+      var next = j + 1 < k.off.length ? k.off[j + 1] : k.off[j];
+      k.v[j] += ((target - k.off[j]) * 8 + (k.off[j - 1] + next - 2 * k.off[j]) * 14) * dt;
+      k.v[j] *= Math.pow(0.12, dt);
+      k.off[j] = Math.max(-70, Math.min(70, k.off[j] + k.v[j] * dt));
+    }
+  }
+
+  function drawKelp(k, t, sy) {
+    var frame = still ? 0 : Math.floor(t * 10 + k.frame) % 20, n = k.off.length - 1;
+    ctx.globalAlpha = k.back ? 0.55 : 0.9;
+    for (var j = 0; j < n; j++) {
+      var y = bottom - j * B - sy;
+      if (y < -B || y > H + B) continue;   // рисуем только то, что на экране
+      var ox = k.off[j + 1] - k.off[j];
+      ctx.save();
+      ctx.translate(k.x + k.off[j], y);
+      ctx.rotate(Math.atan2(ox, B));
+      ctx.drawImage(j === n - 1 ? IMG.kelp : IMG.kelp_plant, 0, frame * 16, 16, 16,
+        -B / 2, -Math.hypot(ox, B) - 2, B, Math.hypot(ox, B) + 2);
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function updateFish(f, t, dt, my) {
+    if (still) return;
+    var w = IMG[f.kind].width * S;
+    var dx = f.x - mouse.x, dy = f.y - my, near = dx * dx + dy * dy < 80 * 80;
+    // черепаха, акула и удильщик курсора не боятся
+    if (near && f.kind !== 'turtle' && f.kind !== 'shark' && f.kind !== 'sculk_angler') {
+      f.dir = dx >= 0 ? 1 : -1; f.boost = 1;
+    }
+    f.boost = Math.max(0, f.boost - dt);
+    var k = 1 + f.boost * 2.5;
+    if (f.kind === 'creeper_squid') {
+      // как кальмар: рывок вверх, потом медленно опускается
+      var pulse = Math.sin(t * 1.8 + f.phase);
+      f.y += (pulse > 0.3 ? -(pulse - 0.3) * 55 : 14) * dt;
+      f.y = Math.max(top + 40, Math.min(bottom - 60, f.y));
+    }
+    f.x += f.dir * f.speed * k * dt;
+    if ((f.dir > 0 && f.x > W + w) || (f.dir < 0 && f.x < -w)) {
+      if (Math.random() < 0.5) f.dir *= -1;
+      f.x = f.dir > 0 ? -w : W + w;
+      f.front = Math.random() < 0.5;
+    }
+  }
+
+  function drawFish(f, t, sy) {
+    var img = IMG[f.kind], w = img.width * S, h = img.height * S;
+    var y = f.y - sy + (still ? 0 : Math.sin(t * 1.6 + f.phase) * 6);
+    if (y < -h || y > H + h) return;
+    ctx.save();
+    ctx.translate(Math.round(f.x), Math.round(y));
+    // морда на текстурах слева; крипер-кальмар смотрит прямо и не разворачивается
+    if (f.dir > 0 && f.kind !== 'creeper_squid') ctx.scale(-1, 1);
+    ctx.drawImage(img, -w / 2, -h / 2, w, h);
+    ctx.restore();
+  }
+
+  var last = 0;
+  function tick(now) {
+    requestAnimationFrame(tick);
+    var t = now / 1000, dt = Math.min(0.033, t - last);
+    last = t;
+    measure();
+    var sy = window.scrollY, my = mouse.y < -900 ? -99999 : mouse.y + sy;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, W, H);
+    kelps.forEach(function (k) { updateKelp(k, t, dt, my); });
+    fish.forEach(function (f) { updateFish(f, t, dt, my); });
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, Math.max(0, top - sy), W, H); ctx.clip();   // выше волн ничего нет
+    var g = ctx.createLinearGradient(0, bottom - 500 - sy, 0, bottom - sy);
+    g.addColorStop(0, 'rgba(10,120,175,0)'); g.addColorStop(1, 'rgba(10,120,175,.4)');
+    ctx.fillStyle = g; ctx.fillRect(0, bottom - 500 - sy, W, 500);
+    kelps.forEach(function (k) { if (k.back) drawKelp(k, t, sy); });
+    fish.forEach(function (f) { if (!f.front) drawFish(f, t, sy); });
+    kelps.forEach(function (k) { if (!k.back) drawKelp(k, t, sy); });
+    fish.forEach(function (f) { if (f.front) drawFish(f, t, sy); });
+    ctx.restore();
+  }
+
+  function move(e) { mouse.x = e.clientX; mouse.y = e.clientY; }
+  function leave() { mouse.x = mouse.y = -999; }
+
+  function start() {
+    document.body.style.marginBottom = '0';
+    document.body.style.paddingBottom = '0';
+    document.body.appendChild(cv);
+    document.body.appendChild(spacer);
+    window.addEventListener('pointermove', move, { passive: true });
+    window.addEventListener('pointerdown', move, { passive: true });
+    window.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') leave(); });
+    window.addEventListener('pointercancel', leave);
+    document.documentElement.addEventListener('mouseleave', leave);
+    requestAnimationFrame(tick);
+  }
+
+  var left = Object.keys(IMG).length;
+  Object.keys(IMG).forEach(function (name) {
+    var src = IMG[name], im = new Image();
+    im.onload = function () { if (--left === 0) start(); };
+    IMG[name] = im; im.src = src;
+  });
+})();
+</script>
 </body>
 </html>
